@@ -21,13 +21,16 @@ homepage = "https://gwennol.dev"
 authors = ["Plethwaith Labs <hello@plethwaith.com>"]
 
 [workspace.dependencies]
-gwead = "0.3"
+# Requirements below that name a patch version are floors past published
+# security advisories (RUSTSEC): gwead 0.3.1 raises its own wasmtime floor;
+# serde_json parses provider and plugin JSON; url parses redirect targets.
+gwead = "0.3.1"
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = "1.0.157"
 thiserror = "2"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "io-util", "fs", "process", "time"] }
 tracing = "0.1"
 async-trait = "0.1"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json"] }
-url = "2"
+url = "2.5.9"
 nix = { version = "0.30", default-features = false, features = ["signal", "fs", "dir"] }
